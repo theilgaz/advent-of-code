@@ -7,6 +7,7 @@ My [Advent of Code](https://adventofcode.com) solutions.
 | Year | Day | TypeScript | C# | Rust |
 |------|-----|------------|----|------|
 | 2026 | [1](2026/day1) | ✓ | ✓ | ✓ |
+| 2026 | [2](2026/day2) | ✓ | ✓ |   |
 
 ## Running
 
