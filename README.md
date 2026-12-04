@@ -9,6 +9,7 @@ My [Advent of Code](https://adventofcode.com) solutions.
 | 2026 | [1](2026/day1) | ✓ | ✓ | ✓ |
 | 2026 | [2](2026/day2) | ✓ | ✓ |   |
 | 2026 | [3](2026/day3) |   | ✓ |   |
+| 2026 | [4](2026/day4) |   | ✓ |   |
 
 ## Running
 
