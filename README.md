@@ -12,7 +12,7 @@ My [Advent of Code](https://adventofcode.com) solutions, plus a few lines about 
 | 2026 | [2](2026/day2) | ✓ | ✓ | ✓ |
 | 2026 | [3](2026/day3) | ✓ |   |   |
 | 2026 | [4](2026/day4) | ✓ |   |   |
-| 2026 | [5](2026/day5) | ✓ |   |   |
+| 2026 | [5](2026/day5) | ✓ | ✓ |   |
 
 ## Running
 
