@@ -12,6 +12,7 @@ My [Advent of Code](https://adventofcode.com) solutions, plus a few lines about 
 | 2026 | [2](2026/day2) | ✓ | ✓ | ✓ |
 | 2026 | [3](2026/day3) | ✓ |   |   |
 | 2026 | [4](2026/day4) | ✓ |   |   |
+| 2026 | [5](2026/day5) | ✓ |   |   |
 
 ## Running
 
@@ -44,3 +45,7 @@ A map full of trees. Count the squares with a tree on every corner. Part one was
 ### Day 4
 
 Damaged barcodes with unreadable spots, and a printer that repeats its instructions over and over. The question is the shortest instruction list that works. I tried lengths 1, 2, 3… and stopped at the first one that didn't clash with the known colors. The twist in part two: the whole file was one huge barcode. Glue the lines together, run the same code, done. My favorite moment so far.
+
+### Day 5
+
+A fancy microwave with strange buttons: append, multiply, divide, swap digits, octal, backspace. Which numbers can you reach from 0? Part one allows three presses, so I just pressed every button on every value three times over. In part two you can press as much as you like, but the screen only fits four digits. I kept pressing and only carried new numbers forward until nothing new showed up. Each button is its own small class, and the four-digit limit lives in the microwave.

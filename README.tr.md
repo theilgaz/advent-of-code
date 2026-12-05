@@ -12,6 +12,7 @@
 | 2026 | [2](2026/day2) | ✓ | ✓ | ✓ |
 | 2026 | [3](2026/day3) | ✓ |   |   |
 | 2026 | [4](2026/day4) | ✓ |   |   |
+| 2026 | [5](2026/day5) | ✓ |   |   |
 
 ## Çalıştırma
 
@@ -44,3 +45,7 @@ Ağaçlarla dolu bir harita. Dört köşesinde de ağaç olan kareleri say. Biri
 ### 4. Gün
 
 Yer yer okunmayan barkodlar ve talimatlarını durmadan tekrarlayan bir yazıcı. Soru, işe yarayan en kısa talimat listesi. 1, 2, 3… diye uzunlukları denedim, bilinen renklerle çelişmeyen ilk uzunlukta durdum. İkinci kısmın sürprizi: bütün dosya aslında tek bir dev barkodmuş. Satırları birleştir, aynı kodu çalıştır, bitti. Şimdiye kadarki en sevdiğim an.
+
+### 5. Gün
+
+Tuhaf butonları olan süslü bir mikrodalga: sona ekle, çarp, böl, rakam değiştir, sekizlik taban, geri sil. 0'dan hangi sayılara ulaşabilirsin? Birinci kısımda üç basış hakkı var, ben de her değere her butona üç tur boyunca bastım. İkinci kısımda istediğin kadar basabiliyorsun ama ekran en fazla dört basamak gösteriyor. Sadece yeni çıkan sayılarla devam edip yeni bir şey çıkmayana kadar bastım. Her buton kendi küçük sınıfı, dört basamak sınırını da mikrodalga kontrol ediyor.
