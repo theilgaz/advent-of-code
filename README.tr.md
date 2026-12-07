@@ -13,6 +13,7 @@
 | 2026 | [3](2026/day3) | ✓ |   |   |
 | 2026 | [4](2026/day4) | ✓ |   |   |
 | 2026 | [5](2026/day5) | ✓ | ✓ |   |
+| 2026 | [7](2026/day7) | ✓ |   |   |
 
 ## Çalıştırma
 
@@ -49,3 +50,7 @@ Yer yer okunmayan barkodlar ve talimatlarını durmadan tekrarlayan bir yazıcı
 ### 5. Gün
 
 Tuhaf butonları olan süslü bir mikrodalga: sona ekle, çarp, böl, rakam değiştir, sekizlik taban, geri sil. 0'dan hangi sayılara ulaşabilirsin? Birinci kısımda üç basış hakkı var, ben de her değere her butona üç tur boyunca bastım. İkinci kısımda istediğin kadar basabiliyorsun ama ekran en fazla dört basamak gösteriyor. Sadece yeni çıkan sayılarla devam edip yeni bir şey çıkmayana kadar bastım. Her buton kendi küçük sınıfı, dört basamak sınırını da mikrodalga kontrol ediyor.
+
+### 7. Gün
+
+Yerlerle dolu buruşuk bir not: kimi sabit bir koordinatta, kimi başka bir yerden birkaç adım ötede, kimi de iki yerin tam ortasında. Kürek nerede? Satırların çoğunun kürekle alakası yok, bazı yerler de iki kere yazılmış. Bunun için akıllıca bir şey kurmadım. Listeyi baştan sona tekrar tekrar okuyup bulabildiğim her yeri doldurdum, kürek çıkana kadar.

@@ -13,6 +13,7 @@ My [Advent of Code](https://adventofcode.com) solutions, plus a few lines about 
 | 2026 | [3](2026/day3) | ✓ |   |   |
 | 2026 | [4](2026/day4) | ✓ |   |   |
 | 2026 | [5](2026/day5) | ✓ | ✓ |   |
+| 2026 | [7](2026/day7) | ✓ |   |   |
 
 ## Running
 
@@ -49,3 +50,7 @@ Damaged barcodes with unreadable spots, and a printer that repeats its instructi
 ### Day 5
 
 A fancy microwave with strange buttons: append, multiply, divide, swap digits, octal, backspace. Which numbers can you reach from 0? Part one allows three presses, so I just pressed every button on every value three times over. In part two you can press as much as you like, but the screen only fits four digits. I kept pressing and only carried new numbers forward until nothing new showed up. Each button is its own small class, and the four-digit limit lives in the microwave.
+
+### Day 7
+
+A crumpled note full of places: some at fixed coordinates, some a step away from another place, some exactly halfway between two others. Where's the shovel? Plenty of the lines have nothing to do with the shovel, and some places are written down twice. I didn't build anything clever for that. I just went down the list over and over, filling in every place I could, until the shovel showed up.
