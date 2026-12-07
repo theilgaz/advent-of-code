@@ -1,13 +1,23 @@
-Dictionary<int, List<int>> neighbors = ReadWiring(args.Length > 0 ? args[0] : "input.txt");
+Dictionary<int, List<int>> wires = ReadWiring(args.Length > 0 ? args[0] : "input.txt");
+int[,] grid = Unfold(wires);
 
-int middle = FindMiddle(neighbors);
+Dictionary<int, (int X, int Y)> targets = new Dictionary<int, (int X, int Y)>
+{
+    [1] = (47, 30),
+    [2] = (29, 59),
+    [3] = (56, 35),
+};
+
+int size = grid.GetLength(0);
+int middle = grid[size / 2, size / 2];
+(int X, int Y) light2026 = PlaceLight(grid, targets, 2026);
 
 Console.WriteLine(middle);
+Console.WriteLine($"{light2026.X},{light2026.Y}");
 
-// Each line like "5-7,6,2" means three wires: 5-7, 5-6 and 5-2
 static Dictionary<int, List<int>> ReadWiring(string path)
 {
-    Dictionary<int, List<int>> neighbors = new Dictionary<int, List<int>>();
+    Dictionary<int, List<int>> wires = new Dictionary<int, List<int>>();
 
     foreach (string line in File.ReadAllLines(path))
     {
@@ -18,67 +28,128 @@ static Dictionary<int, List<int>> ReadWiring(string path)
 
         foreach (string other in parts[1].Split(','))
         {
-            AddWire(neighbors, light, int.Parse(other));
+            AddWire(wires, light, int.Parse(other));
         }
     }
 
-    return neighbors;
+    return wires;
 }
 
-// A wire connects two lights, so we save it for both of them
-static void AddWire(Dictionary<int, List<int>> neighbors, int a, int b)
+static void AddWire(Dictionary<int, List<int>> wires, int a, int b)
 {
-    if (!neighbors.ContainsKey(a)) neighbors[a] = new List<int>();
-    if (!neighbors.ContainsKey(b)) neighbors[b] = new List<int>();
+    if (!wires.ContainsKey(a)) wires[a] = new List<int>();
+    if (!wires.ContainsKey(b)) wires[b] = new List<int>();
 
-    if (!neighbors[a].Contains(b)) neighbors[a].Add(b);
-    if (!neighbors[b].Contains(a)) neighbors[b].Add(a);
+    if (!wires[a].Contains(b)) wires[a].Add(b);
+    if (!wires[b].Contains(a)) wires[b].Add(a);
 }
 
-// Remove the outside ring until one light is left. That light is the middle one.
-static int FindMiddle(Dictionary<int, List<int>> neighbors)
+static int[,] Unfold(Dictionary<int, List<int>> wires)
 {
-    while (neighbors.Count > 1)
+    int size = (int)Math.Sqrt(wires.Count);
+    int[,] grid = new int[size, size];
+    HashSet<int> placed = new HashSet<int>();
+
+    int corner = wires.Keys.First(light => wires[light].Count == 2);
+    grid[0, 0] = corner;
+    placed.Add(corner);
+
+    for (int col = 1; col < size; col++)
     {
-        List<int> ring = FindOuterRing(neighbors);
-        RemoveLights(neighbors, ring);
+        int left = grid[0, col - 1];
+        int next = wires[left].First(light => !placed.Contains(light) && wires[light].Count < 4);
+
+        grid[0, col] = next;
+        placed.Add(next);
     }
 
-    return neighbors.Keys.First();
-}
-
-// Corners: 2 wires
-// Edges:   3 wires
-// Middle:  4 wires
-// Less than 4 wires means the light is on the outside.
-static List<int> FindOuterRing(Dictionary<int, List<int>> neighbors)
-{
-    List<int> ring = new List<int>();
-
-    foreach (int light in neighbors.Keys)
+    for (int row = 1; row < size; row++)
     {
-        if (neighbors[light].Count < 4)
+        for (int col = 0; col < size; col++)
         {
-            ring.Add(light);
+            int above = grid[row - 1, col];
+            int below = wires[above].First(light => !placed.Contains(light));
+
+            grid[row, col] = below;
+            placed.Add(below);
         }
     }
 
-    return ring;
+    return grid;
 }
 
-// The next ring loses wires here, so it becomes the new outside ring.
-static void RemoveLights(Dictionary<int, List<int>> neighbors, List<int> lights)
+static (int X, int Y) PlaceLight(int[,] grid, Dictionary<int, (int X, int Y)> targets, int id)
 {
-    foreach (int light in lights)
+    for (int turn = 0; turn < 8; turn++)
     {
-        foreach (int neighbor in neighbors[light])
+        if (turn == 4) grid = Flip(grid);
+
+        (int row1, int col1) = Find(grid, 1);
+        bool fits = true;
+
+        foreach (int check in new[] { 2, 3 })
         {
-            if (neighbors.ContainsKey(neighbor))
-            {
-                neighbors[neighbor].Remove(light);
-            }
+            (int row, int col) = Find(grid, check);
+
+            if (col - col1 != targets[check].X - targets[1].X) fits = false;
+            if (row - row1 != targets[check].Y - targets[1].Y) fits = false;
         }
 
-        neighbors.Remove(light);
+        if (fits)
+        {
+            (int row, int col) = Find(grid, id);
+            return (targets[1].X + col - col1, targets[1].Y + row - row1);
+        }
+
+        grid = Rotate(grid);
     }
+
+    throw new Exception("No way fits the targets");
+}
+
+static (int Row, int Col) Find(int[,] grid, int light)
+{
+    int size = grid.GetLength(0);
+
+    for (int row = 0; row < size; row++)
+    {
+        for (int col = 0; col < size; col++)
+        {
+            if (grid[row, col] == light) return (row, col);
+        }
+    }
+
+    throw new Exception($"Light {light} is not on the grid");
+}
+
+static int[,] Rotate(int[,] grid)
+{
+    int size = grid.GetLength(0);
+    int[,] turned = new int[size, size];
+
+    for (int row = 0; row < size; row++)
+    {
+        for (int col = 0; col < size; col++)
+        {
+            turned[col, size - 1 - row] = grid[row, col];
+        }
+    }
+
+    return turned;
+}
+
+static int[,] Flip(int[,] grid)
+{
+    int size = grid.GetLength(0);
+    int[,] flipped = new int[size, size];
+
+    for (int row = 0; row < size; row++)
+    {
+        for (int col = 0; col < size; col++)
+        {
+            flipped[row, size - 1 - col] = grid[row, col];
+        }
+    }
+
+    return flipped;
 }
